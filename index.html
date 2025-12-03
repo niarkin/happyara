@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universo Futurista para Inoia</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #050505, #000000 70%);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #mensaje {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+            font-size: 3rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 200, 255, 0.8), 0 0 35px rgba(0, 100, 255, 1);
+            animation: brillo 2s infinite alternate ease-in-out;
+            z-index: 5;
+        }
+
+        @keyframes brillo {
+            from { opacity: 0.6; }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1.03); }
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        /* Nave futurista */
+        .nave {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background: url('https://i.imgur.com/QpZDP2S.png');
+            background-size: cover;
+            animation: volar 10s linear infinite;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 12px #00eaff);
+        }
+
+        @keyframes volar {
+            0% { transform: translate(-200px, 20vh) scale(1.2); }
+            50% { transform: translate(110vw, 40vh) scale(1.1); }
+            100% { transform: translate(-200px, 70vh) scale(1.2); }
+        }
+
+        /* OVNI */
+        .ovni {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            background: url('https://i.imgur.com/2Yp7t8B.png');
+            background-size: cover;
+            animation: ovniMove 13s ease-in-out infinite;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 15px #ff00ff);
+        }
+
+        @keyframes ovniMove {
+            0% { transform: translate(20vw, -150px) rotate(5deg); }
+            50% { transform: translate(60vw, 40vh) rotate(-5deg); }
+            100% { transform: translate(90vw, -150px) rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="universe"></canvas>
+
+    <div id="mensaje">✨ Inoia, el universo futurista brilla para ti ✨</div>
+
+    <div class="nave"></div>
+    <div class="ovni"></div>
+
+    <script>
+        const canvas = document.getElementById("universe");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const estrellas = [];
+        const total = 320;
+
+        for (let i = 0; i < total; i++) {
+            estrellas.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.2,
+                d: Math.random() * 1 + 0.2,
+                brillo: Math.random()
+            });
+        }
+
+        let ángulo = 0;
+        function animar() {
+            ángulo += 0.0018;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+
+            for (let i = 0; i < total; i++) {
+                const e = estrellas[i];
+
+                ctx.fillStyle = `rgba(255, 255, 255, ${0.5 + Math.sin(e.brillo + ángulo * 10) * 0.5})`;
+                ctx.beginPath();
+                ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                e.y += Math.cos(ángulo + e.d) + 0.4;
+                e.x += Math.sin(ángulo) * 0.2;
+
+                if (e.x > canvas.width || e.x < 0 || e.y > canvas.height) {
+                    e.x = Math.random() * canvas.width;
+                    e.y = -10;
+                }
+            }
+
+            requestAnimationFrame(animar);
+        }
+
+        animar();
+
+        window.addEventListener("resize", () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
